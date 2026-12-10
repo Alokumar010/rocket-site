@@ -25,19 +25,31 @@ export default function RocketCanvas({
 
     const media = gsap.matchMedia();
 
+    // Keep the restrained desktop movement, but make scroll motion easier
+    // to notice on touch-sized screens where the rocket is not pinned.
     media.add(
-      "(prefers-reduced-motion: no-preference)",
-      () => {
+      {
+        desktop: "(min-width: 1280px)",
+        mobile: "(max-width: 1279px)",
+        reduceMotion: "(prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const conditions = context.conditions as
+          | { desktop: boolean; mobile: boolean; reduceMotion: boolean }
+          | undefined;
+
+        if (!conditions || conditions.reduceMotion) return;
+
         const tween = gsap.to(image, {
-          yPercent: -4,
-          scale: 1.025,
+          yPercent: conditions.mobile ? -11 : -4,
+          scale: conditions.mobile ? 1.055 : 1.025,
           transformOrigin: "50% 55%",
           ease: "none",
           scrollTrigger: {
             trigger: wrapper,
             start: "top bottom",
             end: "bottom top",
-            scrub: true,
+            scrub: conditions.mobile ? 0.6 : true,
             invalidateOnRefresh: true,
           },
         });
@@ -62,6 +74,7 @@ export default function RocketCanvas({
         fill
         priority
         sizes="(max-width: 768px) 70vw, 34vw"
+        onLoad={() => ScrollTrigger.refresh()}
         className="pointer-events-none object-contain object-bottom drop-shadow-[0_0_28px_rgba(255,255,255,0.12)]"
       />
     </div>
