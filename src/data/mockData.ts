@@ -15,7 +15,7 @@ export type RocketFeature = {
   title: string;
   description: string;
   actionLabel: string | null;
-  action: "research" | "approach" | null;
+  action: "research" | "approach";
 };
 
 export type ResearchPillar = {
@@ -44,6 +44,7 @@ export type NewsItem = {
   imageAlt: string;
   imagePosition: string;
   readTime: string;
+  href: string;
 };
 
 export const companyProfile = {
@@ -162,7 +163,8 @@ export const researchProcess: ResearchProcessStep[] = [
   {
     number: "01",
     title: "Define",
-    description: "Frame the engineering question and the conditions to investigate.",
+    description:
+      "Frame the engineering question and the conditions to investigate.",
   },
   {
     number: "02",
@@ -206,6 +208,7 @@ export const newsItems: NewsItem[] = [
     imageAlt: "Rocket propulsion test stand during a ground test",
     imagePosition: "50% 50%",
     readTime: "4 MIN READ",
+    href: "#contact",
   },
   {
     category: "Systems engineering",
@@ -213,9 +216,11 @@ export const newsItems: NewsItem[] = [
     description:
       "Exploring vessel fabrication, pressure-system considerations, and the importance of careful engineering validation.",
     image: "/images/news-2.png",
-    imageAlt: "Large aerospace vessel being assembled in an engineering workshop",
+    imageAlt:
+      "Large aerospace vessel being assembled in an engineering workshop",
     imagePosition: "50% 48%",
     readTime: "5 MIN READ",
+    href: "#contact",
   },
   {
     category: "Experimental methods",
@@ -226,6 +231,7 @@ export const newsItems: NewsItem[] = [
     imageAlt: "Experimental aerospace test infrastructure",
     imagePosition: "72% 54%",
     readTime: "3 MIN READ",
+    href: "#contact",
   },
   {
     category: "Engineering practice",
@@ -236,6 +242,7 @@ export const newsItems: NewsItem[] = [
     imageAlt: "Aerospace engineering hardware in a workshop",
     imagePosition: "28% 52%",
     readTime: "4 MIN READ",
+    href: "#contact",
   },
 ];
 

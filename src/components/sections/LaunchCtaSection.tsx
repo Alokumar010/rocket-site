@@ -98,11 +98,11 @@ export default function LaunchCtaSection() {
           fill
           loading="eager"
           sizes="120vw"
-          className="object-cover object-top"
+          className="object-cover object-top brightness-[1.45] md:object-[center_52%]"
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,rgba(0,0,0,0.92)_23%,rgba(0,0,0,0.2)_65%,#000_100%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,rgba(0,0,0,0.92)_23%,rgba(0,0,0,0.05)_65%,#000_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-36 bg-gradient-to-t from-black to-transparent" />
 
       <div data-cta-reveal className="relative z-10 mx-auto max-w-2xl">
